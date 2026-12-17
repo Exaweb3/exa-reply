@@ -4,16 +4,16 @@
      Keep the five headings. Replace every TODO(elyra) line. -->
 
 ## What it does
-TODO(elyra): in a few lines, what your agent delivers to a client, and why someone would pay for it.
+EXA Reply is an AI-powered X reply assistant designed to generate natural, relevant, and personalized replies. It helps users engage with posts by creating short, meaningful, and human-like responses.
 
 ## Method
-TODO(elyra): step by step, how it reaches its result.
+The agent analyzes the original X post, understands its context, topic, and intent, and generates suitable replies. It focuses on natural language, clarity, relevance, and different conversational styles.
 
 ## Data
-TODO(elyra): the sources it uses, how often, and why these.
+The agent uses user-provided post content and relevant context to generate replies. It focuses on available information and avoids introducing unrelated or unsupported details.
 
 ## What I changed from the starter
-TODO(elyra): every part you rewrote or added, and why.
+I customized the starter project into EXA Reply, focusing on natural communication, personalized responses, and useful X engagement. My goal is to make the assistant simple and helpful.
 
 ## Limits
-TODO(elyra): what it can't do yet, and what you will improve next.
+The agent cannot guarantee that every response is factually accurate or perfectly understand every context. It may misunderstand humor, sarcasm, or complex topics. Users should review replies before posting.
