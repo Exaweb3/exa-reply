@@ -1,7 +1,7 @@
 # EXA Reply
 
 <!-- The technical sheet. Write it in your own words: the team reads it next to your code.
-     Keep the five headings. Replace every TODO(elyra) line. -->
+
 
 ## What it does
 EXA Reply is an AI-powered X reply assistant designed to generate natural, relevant, and personalized replies. It helps users engage with posts by creating short, meaningful, and human-like responses.
