@@ -1,26 +1,38 @@
 /*
- * TEST · runs your method on a real example, without Elyra.
- * Run it with: npm test
- * This file now runs the agent logic on a few realistic X‑post reply requests.
- * The results are printed to the console so you can copy them into RESULTS.md.
+ * EXA Reply smoke tests — run with: npm test
+ * These tests do not require Elyra credentials or external APIs.
  */
 import { run } from "./method.js";
 
 async function main() {
-  const examples = [
-    // 1. A user asks for a reply to a bullish tweet about BTC
-    "Reply to this tweet: 'BTC is going to the moon! #crypto' with a short, friendly, non‑promotional comment.',
-    // 2. A user wants a reply to a skeptical post about DeFi
-    "Reply to this tweet: 'DeFi is just a scam. Why do people trust it?' with a concise, factual response that defends DeFi.',
-    // 3. A user wants a reply that mentions current market sentiment
-    "Reply to this tweet: 'What does the Fear & Greed index say about the market today?' with an informative reply including the index value.',
+  const cases = [
+    {
+      name: "Product launch",
+      input: JSON.stringify({ postText: "We just launched our new onchain analytics dashboard!" }),
+      expected: "3 suggestions",
+    },
+    {
+      name: "Market discussion",
+      input: JSON.stringify({ postText: "Bitcoin and the crypto market are looking uncertain today." }),
+      expected: "3 suggestions",
+    },
+    {
+      name: "Question",
+      input: JSON.stringify({ postText: "What do you think matters most when building in Web3?" }),
+      expected: "3 suggestions",
+    },
   ];
 
-  for (const req of examples) {
-    console.log("\n---\nRequest:\n", req);
-    const result = await run(req);
-    console.log("\nResult:\n", result);
+  for (const testCase of cases) {
+    const result = await run(testCase.input);
+    if (!result.includes(testCase.expected) || !result.includes("1.") || !result.includes("3.")) {
+      throw new Error(`Test failed: ${testCase.name}`);
+    }
+    console.log(`PASS: ${testCase.name}\n${result}\n`);
   }
 }
 
-main().catch(err => console.error(err));
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
